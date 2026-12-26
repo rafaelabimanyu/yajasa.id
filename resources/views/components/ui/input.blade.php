@@ -15,7 +15,7 @@
 
 <div class="space-y-1.5">
     @if ($label)
-        <label for="{{ $id }}" class="block text-sm font-medium text-ink">
+        <label for="{{ $id }}" class="block text-sm font-semibold text-slate-700">
             {{ $label }}
             @if ($required)
                 <span class="text-status-danger" aria-hidden="true">*</span>
@@ -31,7 +31,7 @@
         @if ($required) required @endif
         @if ($hasError) aria-invalid="true" aria-describedby="{{ $id }}-error" @elseif ($hint) aria-describedby="{{ $id }}-hint" @endif
         {{ $attributes->except('id')->merge([
-            'class' => 'block w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20 '.($hasError ? 'border-status-danger' : 'border-border-strong hover:border-brand-blue/50'),
+            'class' => 'block min-h-11 w-full rounded-xl border bg-slate-50 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 '.($hasError ? 'border-rose-400' : 'border-slate-200 hover:border-slate-300'),
         ]) }}
     >
 

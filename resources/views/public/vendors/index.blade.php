@@ -4,7 +4,7 @@
 @section('meta_description', 'Daftar '.$totals['vendors'].' usaha mitra terverifikasi dengan total '.$totals['team_members'].' personel/tim di jaringan YaJasa. Filter berdasarkan kategori dan wilayah.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -29,7 +29,7 @@
             </div>
 
             {{-- Filter Bar Horizontal --}}
-            <form action="{{ route('vendors.index') }}" method="GET" class="mt-6 grid grid-cols-1 gap-3 rounded-lg border border-border bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+            <form action="{{ route('vendors.index') }}" method="GET" class="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-border bg-white p-4 shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-4">
                 <x-ui.select name="category" label="Kategori">
                     <option value="">Semua kategori</option>
                     @foreach ($categories as $category)
@@ -67,7 +67,7 @@
             </x-ui.alert>
 
             @if ($vendors->isNotEmpty())
-                <div class="overflow-x-auto rounded-lg border border-border">
+                <div class="overflow-x-auto rounded-2xl border border-border shadow-[var(--shadow-card)]">
                     <table class="min-w-full divide-y divide-border text-left text-sm">
                         <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">
                             <tr>

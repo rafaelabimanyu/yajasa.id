@@ -8,7 +8,7 @@
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section class="space-y-6 rounded-lg border border-border bg-white p-6 lg:col-span-7">
+        <section class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)] lg:col-span-7">
             <div class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight text-brand-navy">{{ $vendor->business_name }}</h1>
@@ -57,7 +57,7 @@
             </dl>
         </section>
 
-        <aside class="rounded-lg border border-border bg-white p-6 lg:col-span-5">
+        <aside class="rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)] lg:col-span-5">
             <h2 class="text-base font-bold text-brand-navy">Keputusan Kurasi</h2>
             <p class="mt-1 text-xs text-ink-muted">Catatan alasan wajib diisi jika menolak atau menangguhkan mitra.</p>
 

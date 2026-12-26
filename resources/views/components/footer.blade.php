@@ -12,16 +12,16 @@
     $logoLightPngExists = file_exists(public_path('images/logo-yajasa-light.png'));
 @endphp
 
-<footer class="mt-auto border-t border-[#1E447A] bg-brand-navy text-white">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+<footer class="mt-auto bg-brand-navy text-[#CBD5E1]">
+    <div class="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 lg:px-8 lg:pb-8">
+        <div class="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
             {{-- Kolom 1: Identitas YaJasa --}}
             <div class="space-y-4">
                 <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5" aria-label="Beranda {{ $brandName }}">
                     @if ($logoLightSvgExists)
-                        <img src="{{ asset('images/logo-yajasa-light.svg') }}" alt="Logo {{ $brandName }}" width="136" height="36" loading="lazy" class="h-9 w-auto">
+                        <img src="{{ asset('images/logo-yajasa-light.svg') }}" alt="Logo {{ $brandName }}" width="148" height="36" loading="lazy" class="h-9 w-auto">
                     @elseif ($logoLightPngExists)
-                        <img src="{{ asset('images/logo-yajasa-light.png') }}" alt="Logo {{ $brandName }}" width="136" height="36" loading="lazy" class="h-9 w-auto">
+                        <img src="{{ asset('images/logo-yajasa-light.png') }}" alt="Logo {{ $brandName }}" width="148" height="36" loading="lazy" class="h-9 w-auto">
                     @else
                         <svg class="h-8 w-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <rect width="32" height="32" rx="7" fill="#FFFFFF" />
@@ -35,43 +35,42 @@
                     @endif
                 </a>
                 <p class="text-sm leading-relaxed text-[#CBD5E1]">
-                    Platform direktori dan penghubung jasa lokal mandiri yang mengutamakan verifikasi mitra, penugasan satu mitra bergilir, dan pelacakan tiket transparan.
+                    Platform penghubung jasa lokal mandiri yang mengutamakan koordinasi rapi, mitra terkurasi, dan kenyamanan pelanggan tanpa spam.
                 </p>
-                <p class="text-xs leading-relaxed text-[#CBD5E1]">
+            </div>
+
+            {{-- Kolom 2: Layanan --}}
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-white">Layanan</h2>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a href="{{ url('/kategori') }}" class="transition-colors hover:text-[#FDBA74]">Kategori Jasa</a></li>
+                    <li><a href="{{ url('/mitra') }}" class="transition-colors hover:text-[#FDBA74]">Direktori Mitra</a></li>
+                    <li><a href="{{ url('/cara-kerja') }}" class="transition-colors hover:text-[#FDBA74]">Cara Kerja</a></li>
+                    <li><a href="{{ url('/lacak') }}" class="transition-colors hover:text-[#FDBA74]">Cek Status Pesanan</a></li>
+                </ul>
+            </div>
+
+            {{-- Kolom 3: Mitra & Bantuan --}}
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-white">Mitra &amp; Bantuan</h2>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a href="{{ url('/gabung-mitra') }}" class="transition-colors hover:text-[#FDBA74]">Gabung Mitra</a></li>
+                    <li><a href="{{ url('/tentang-kami') }}" class="transition-colors hover:text-[#FDBA74]">Tentang Kami</a></li>
+                    <li><a href="{{ url('/bantuan') }}" class="transition-colors hover:text-[#FDBA74]">Bantuan (FAQ)</a></li>
+                    <li><a href="{{ url('/kontak') }}" class="transition-colors hover:text-[#FDBA74]">Kontak Admin</a></li>
+                </ul>
+            </div>
+
+            {{-- Kolom 4: Kontak Resmi --}}
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-white">Kontak Resmi</h2>
+                <p class="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
                     {{ $address }}
                 </p>
-            </div>
-
-            {{-- Kolom 2: Layanan & Jelajah --}}
-            <div>
-                <h2 class="text-sm font-semibold tracking-wide text-white">Layanan & Jelajah</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
-                    <li><a href="{{ url('/kategori') }}" class="transition-colors hover:text-white">Semua Kategori</a></li>
-                    <li><a href="{{ url('/mitra') }}" class="transition-colors hover:text-white">Direktori Mitra</a></li>
-                    <li><a href="{{ url('/pesan') }}" class="transition-colors hover:text-white">Pesan Jasa</a></li>
-                    <li><a href="{{ url('/lacak') }}" class="transition-colors hover:text-white">Lacak Tiket</a></li>
-                </ul>
-            </div>
-
-            {{-- Kolom 3: Informasi & Kemitraan --}}
-            <div>
-                <h2 class="text-sm font-semibold tracking-wide text-white">Informasi & Kemitraan</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
-                    <li><a href="{{ url('/cara-kerja') }}" class="transition-colors hover:text-white">Cara Kerja</a></li>
-                    <li><a href="{{ url('/tentang-kami') }}" class="transition-colors hover:text-white">Tentang Kami</a></li>
-                    <li><a href="{{ url('/gabung-mitra') }}" class="transition-colors hover:text-white">Gabung Mitra</a></li>
-                    <li><a href="{{ url('/bantuan') }}" class="transition-colors hover:text-white">Bantuan (FAQ)</a></li>
-                    <li><a href="{{ url('/kontak') }}" class="transition-colors hover:text-white">Kontak</a></li>
-                </ul>
-            </div>
-
-            {{-- Kolom 4: Kontak Resmi & Akses Panel --}}
-            <div>
-                <h2 class="text-sm font-semibold tracking-wide text-white">Kontak Resmi</h2>
-                <ul class="mt-4 space-y-3 text-sm text-[#CBD5E1]">
+                <ul class="mt-3 space-y-1.5 text-sm">
                     <li>
-                        <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-white transition-colors hover:text-[#FDBA74] num-tabular">
-                            <span>WhatsApp: {{ $phoneDisplay }}</span>
+                        <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#FDBA74] transition-colors hover:text-white num-tabular">
+                            WA: {{ $phoneDisplay }}
                         </a>
                     </li>
                     <li>
@@ -79,7 +78,7 @@
                     </li>
                     <li class="text-xs text-[#CBD5E1]">{{ $serviceHours }}</li>
                 </ul>
-                <div class="mt-5 border-t border-[#1E447A] pt-4">
+                <div class="mt-4 border-t border-white/10 pt-3">
                     <a href="{{ url('/mitra/login') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FDBA74] transition-colors hover:text-white">
                         <span>Masuk Panel Mitra</span>
                         <span aria-hidden="true">&rarr;</span>
@@ -88,9 +87,9 @@
             </div>
         </div>
 
-        <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#1E447A] pt-6 text-xs text-[#CBD5E1] sm:flex-row sm:items-center">
-            <p>&copy; {{ date('Y') }} {{ $brandName }} ({{ $brandDomain }}). Seluruh hak cipta dilindungi.</p>
-            <p>Operasional mandiri &middot; Jakarta Timur</p>
+        <div class="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-[#CBD5E1] sm:flex-row">
+            <p>&copy; {{ date('Y') }} {{ $brandName }} ({{ $brandDomain }}) &mdash; Seluruh Hak Dilindungi.</p>
+            <p>Operasional mandiri &middot; Jakarta Timur &amp; Jabodetabek</p>
         </div>
     </div>
 </footer>

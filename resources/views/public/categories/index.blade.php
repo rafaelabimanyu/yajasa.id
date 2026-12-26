@@ -4,7 +4,7 @@
 @section('meta_description', 'Jelajahi seluruh kategori jasa aktif di YaJasa beserta jumlah mitra terverifikasi yang siap menangani kebutuhan rumah dan usaha Anda.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -38,7 +38,7 @@
     <section class="bg-white">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
             @if ($categories->isNotEmpty())
-                <div class="overflow-hidden rounded-lg border border-border">
+                <div class="overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
                     <table class="min-w-full divide-y divide-border text-left text-sm">
                         <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">
                             <tr>

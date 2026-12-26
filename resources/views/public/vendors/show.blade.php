@@ -4,7 +4,7 @@
 @section('meta_description', 'Profil mitra terverifikasi '.$vendor->business_name.' ('.$vendor->owner_name.') di YaJasa. Ukuran tim '.$vendor->team_size.' personel.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -42,7 +42,7 @@
                     </dl>
                 </div>
 
-                <aside class="rounded-lg border border-border bg-white p-6 lg:col-span-4">
+                <aside class="rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)] lg:col-span-4">
                     <h2 class="text-base font-semibold text-brand-navy">Pesan Melalui YaJasa</h2>
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                         Komunikasi dan penjadwalan dikoordinasikan melalui YaJasa untuk jaminan pencatatan tiket dan privasi kedua belah pihak.

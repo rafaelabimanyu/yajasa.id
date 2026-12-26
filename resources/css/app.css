@@ -14,8 +14,10 @@
     --color-brand-blue-soft: #EFF6FF;
     --color-brand-accent: #F57C00;
     --color-brand-accent-dark: #DC6E00;
-    --color-brand-accent-text: #BF360C;
-    --color-brand-accent-soft: #FFF7ED;
+    --color-brand-accent-btn: #EA580C;
+    --color-brand-accent-btn-hover: #D95B00;
+    --color-brand-accent-text: #C2410C;
+    --color-brand-accent-soft: #FFF4E8;
 
     /* Permukaan & Netral (Light-Dominant) */
     --color-surface: #FFFFFF;
@@ -41,13 +43,22 @@
     --color-status-info-bg: #EFF6FF;
     --color-status-info-border: #BFDBFE;
 
-    /* Radius & Elevation Moderat */
+    /* Radius & Elevation Hangat-Terukur */
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
 
     --shadow-subtle: 0 1px 2px 0 rgb(10 46 99 / 0.05);
+    --shadow-card: 0 4px 20px -4px rgb(15 23 42 / 0.06);
+    --shadow-soft: 0 10px 30px -10px rgb(10 46 99 / 0.10);
     --shadow-floating: 0 8px 24px -6px rgb(10 46 99 / 0.16);
+}
+
+@utility hero-dot-grid {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
 @layer base {

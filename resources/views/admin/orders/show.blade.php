@@ -11,7 +11,7 @@
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div class="space-y-6 lg:col-span-7">
             {{-- Info Pesanan --}}
-            <section class="rounded-lg border border-border bg-white p-6">
+            <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)]">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                     <x-order.ticket-code :code="$order->ticket_code" />
                     <span class="text-xs text-ink-muted num-tabular">{{ $order->created_at->translatedFormat('d M Y, H:i') }} WIB</span>
@@ -60,7 +60,7 @@
             </section>
 
             {{-- Riwayat Assignment --}}
-            <section class="overflow-hidden rounded-lg border border-border bg-white">
+            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
                 <div class="border-b border-border px-5 py-4">
                     <h2 class="text-sm font-bold text-brand-navy">Riwayat Penawaran (Single-Partner Rotation)</h2>
                 </div>
@@ -97,7 +97,7 @@
             </section>
 
             {{-- Audit Log --}}
-            <section class="overflow-hidden rounded-lg border border-border bg-white">
+            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
                 <div class="border-b border-border px-5 py-4">
                     <h2 class="text-sm font-bold text-brand-navy">Audit Trail Pesanan (Append-Only)</h2>
                 </div>
@@ -123,7 +123,7 @@
         {{-- Aksi Admin Router --}}
         <aside class="space-y-5 lg:col-span-5">
             @if (in_array($order->status, [\App\Enums\OrderStatus::New, \App\Enums\OrderStatus::RoutingExhausted], true))
-                <section class="rounded-lg border border-border bg-white p-6">
+                <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)]">
                     <h2 class="text-base font-bold text-brand-navy">Kirim Penawaran Mitra</h2>
                     <form action="{{ route('admin.orders.assign', $order) }}" method="POST" class="mt-4">
                         @csrf
@@ -147,7 +147,7 @@
             @endif
 
             @if ($order->status === \App\Enums\OrderStatus::RoutingExhausted)
-                <section class="rounded-lg border border-status-warning-border bg-status-warning-bg p-6">
+                <section class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
                     <h2 class="text-sm font-bold text-[#78350F]">Reset Putaran Rotasi</h2>
                     <p class="mt-1 text-xs text-[#78350F]">Membuka putaran baru agar kandidat sebelumnya dapat dipertimbangkan ulang.</p>
                     <form action="{{ route('admin.orders.reset-round', $order) }}" method="POST" class="mt-4 space-y-3">
@@ -159,13 +159,13 @@
             @endif
 
             @if ($order->status->canTransitionTo(\App\Enums\OrderStatus::Cancelled))
-                <section class="rounded-lg border border-border bg-white p-6">
+                <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)]">
                     <h2 class="text-sm font-bold text-status-danger">Batalkan Tiket Pesanan</h2>
                     <form action="{{ route('admin.orders.cancel', $order) }}" method="POST" class="mt-4 space-y-3">
                         @csrf
                         @method('PATCH')
                         <x-ui.input name="reason" label="Alasan Pembatalan" required placeholder="Mis. Pelanggan membatalkan jadwal" />
-                        <x-ui.button type="submit" variant="outline" size="sm" class="w-full border-status-danger text-status-danger hover:bg-status-danger-bg">Batalkan Pesanan</x-ui.button>
+                        <x-ui.button type="submit" variant="outline" size="sm" class="w-full border-rose-300 text-rose-700 hover:bg-rose-50">Batalkan Pesanan</x-ui.button>
                     </form>
                 </section>
             @endif

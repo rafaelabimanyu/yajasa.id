@@ -31,7 +31,7 @@
             <section class="mt-6 space-y-3" aria-label="Penawaran aktif menunggu respons">
                 <h2 class="text-sm font-bold uppercase tracking-wider text-brand-accent-text">Penawaran Baru Menunggu Respons</h2>
                 @foreach ($activeOffers as $offer)
-                    <div class="flex flex-col justify-between gap-4 rounded-lg border-2 border-brand-accent bg-brand-accent-soft/40 p-5 sm:flex-row sm:items-center">
+                    <div class="flex flex-col justify-between gap-4 rounded-2xl border-2 border-brand-accent bg-brand-accent-soft/50 p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <x-order.ticket-code :code="$offer->order->ticket_code" />
@@ -54,7 +54,7 @@
         @if ($ongoingAssignments->isNotEmpty())
             <section class="mt-6 space-y-3">
                 <h2 class="text-sm font-bold uppercase tracking-wider text-brand-navy">Penugasan Berjalan</h2>
-                <div class="overflow-x-auto rounded-lg border border-border bg-white">
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
                     <table class="min-w-full divide-y divide-border text-left text-sm">
                         <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">
                             <tr>
@@ -85,26 +85,26 @@
         @endif
 
         <dl class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div class="rounded-lg border border-border bg-white p-5">
-                <dt class="text-xs font-medium text-ink-muted">Status Verifikasi</dt>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)]">
+                <dt class="text-xs font-medium text-slate-500">Status Verifikasi</dt>
                 <dd class="mt-2"><x-vendor.verification-badge :status="$vendor->verification_status" /></dd>
             </div>
-            <div class="rounded-lg border border-border bg-white p-5">
-                <dt class="text-xs font-medium text-ink-muted">Personel / Tim</dt>
-                <dd class="mt-1 text-2xl font-bold text-brand-navy num-tabular">{{ $vendor->team_size }}</dd>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)]">
+                <dt class="text-xs font-medium text-slate-500">Personel / Tim</dt>
+                <dd class="mt-1 text-2xl font-extrabold text-brand-navy num-tabular">{{ $vendor->team_size }}</dd>
             </div>
-            <div class="rounded-lg border border-border bg-white p-5">
-                <dt class="text-xs font-medium text-ink-muted">Pekerjaan Selesai</dt>
-                <dd class="mt-1 text-2xl font-bold text-brand-navy num-tabular">{{ $vendor->completed_orders_count }}</dd>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)]">
+                <dt class="text-xs font-medium text-slate-500">Pekerjaan Selesai</dt>
+                <dd class="mt-1 text-2xl font-extrabold text-brand-navy num-tabular">{{ $vendor->completed_orders_count }}</dd>
             </div>
-            <div class="rounded-lg border border-border bg-white p-5">
-                <dt class="text-xs font-medium text-ink-muted">Rating Pelanggan</dt>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)]">
+                <dt class="text-xs font-medium text-slate-500">Rating Pelanggan</dt>
                 <dd class="mt-2"><x-vendor.rating-stars :average="$vendor->rating_avg" :count="$vendor->rating_count" /></dd>
             </div>
         </dl>
 
         {{-- Riwayat Penugasan --}}
-        <section class="mt-6 overflow-hidden rounded-lg border border-border bg-white">
+        <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
             <div class="border-b border-border px-5 py-4">
                 <h2 class="text-sm font-bold text-brand-navy">Riwayat Penawaran &amp; Pekerjaan</h2>
             </div>

@@ -21,7 +21,7 @@
 @endpush
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -36,7 +36,7 @@
                         {{ $category->description ?? $category->short_description }}
                     </p>
                 </div>
-                <div class="rounded-lg border border-border bg-white p-5 lg:col-span-4">
+                <div class="rounded-2xl border border-border bg-white p-5 shadow-[var(--shadow-card)] lg:col-span-4">
                     @if ($category->estimate_note)
                         <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">Catatan Estimasi</p>
                         <p class="mt-1 text-sm text-ink-secondary">{{ $category->estimate_note }}</p>
@@ -76,7 +76,7 @@
             </div>
 
             @if ($vendors->isNotEmpty())
-                <div class="mt-6 overflow-x-auto rounded-lg border border-border">
+                <div class="mt-6 overflow-x-auto rounded-2xl border border-border shadow-[var(--shadow-card)]">
                     <table class="min-w-full divide-y divide-border text-left text-sm">
                         <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">
                             <tr>

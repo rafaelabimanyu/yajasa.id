@@ -5,7 +5,7 @@
 @section('meta_robots', 'noindex, follow')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :with-schema="false" :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -51,7 +51,7 @@
                 </x-ui.alert>
             @endif
 
-            <form action="{{ route('tracking.lookup') }}" method="POST" class="grid grid-cols-1 gap-4 rounded-lg border border-border bg-surface-subtle p-6 sm:grid-cols-12">
+            <form action="{{ route('tracking.lookup') }}" method="POST" class="grid grid-cols-1 gap-4 rounded-2xl border border-border bg-surface-subtle p-6 shadow-[var(--shadow-card)] sm:grid-cols-12">
                 @csrf
                 <div class="sm:col-span-6">
                     <x-ui.input
@@ -86,7 +86,7 @@
             @endif
 
             @if ($order)
-                <div class="rounded-lg border border-border bg-white p-6">
+                <div class="rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)]">
                     <div class="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
                         <div>
                             <p class="text-xs font-medium text-ink-muted">Kode Tiket</p>
@@ -122,13 +122,20 @@
                     </dl>
 
                     @if ($order->logs->isNotEmpty())
-                        <div class="mt-6 border-t border-border pt-5">
-                            <h2 class="text-sm font-bold text-brand-navy">Riwayat Status</h2>
-                            <ol class="mt-3 space-y-2.5 border-l border-border pl-4 text-sm">
+                        <div class="mt-6 border-t border-slate-200 pt-5">
+                            <h2 class="text-sm font-bold text-brand-navy">Riwayat Status Pesanan</h2>
+                            <ol class="relative ml-3 mt-4 space-y-5 border-l-2 border-slate-200">
                                 @foreach ($order->logs as $log)
-                                    <li>
-                                        <span class="font-medium text-ink">{{ str_replace('_', ' ', ucfirst($log->action)) }}</span>
-                                        <span class="ml-2 text-xs text-ink-muted num-tabular">{{ $log->created_at->translatedFormat('d M Y, H:i') }} WIB</span>
+                                    <li class="ml-6">
+                                        <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full {{ $loop->last ? 'bg-brand-accent-btn' : 'bg-emerald-500' }} ring-4 ring-white" aria-hidden="true">
+                                            @if (! $loop->last)
+                                                <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0Z" clip-rule="evenodd" /></svg>
+                                            @endif
+                                        </span>
+                                        <p class="text-sm font-bold {{ $loop->last ? 'text-brand-accent-text' : 'text-brand-navy' }}">
+                                            {{ str_replace('_', ' ', ucfirst($log->action)) }}
+                                        </p>
+                                        <p class="mt-0.5 text-xs text-slate-500 num-tabular">{{ $log->created_at->translatedFormat('d M Y, H:i') }} WIB</p>
                                     </li>
                                 @endforeach
                             </ol>

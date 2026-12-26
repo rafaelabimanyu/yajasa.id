@@ -11,7 +11,7 @@
         <x-ui.button href="{{ route('admin.router.index') }}" variant="accent" size="sm">Buka Admin Router</x-ui.button>
     </div>
 
-    <form action="{{ route('admin.orders.index') }}" method="GET" class="mt-6 grid grid-cols-1 gap-3 rounded-lg border border-border bg-white p-4 sm:grid-cols-12">
+    <form action="{{ route('admin.orders.index') }}" method="GET" class="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)] sm:grid-cols-12">
         <div class="sm:col-span-5">
             <x-ui.input name="q" :value="$search" label="Cari Tiket / Pemesan" placeholder="YJ-2026... atau nama" />
         </div>
@@ -31,7 +31,7 @@
         </div>
     </form>
 
-    <div class="mt-6 overflow-x-auto rounded-lg border border-border bg-white">
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
         @if ($orders->isNotEmpty())
             <table class="min-w-full divide-y divide-border text-left text-sm">
                 <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">

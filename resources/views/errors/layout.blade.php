@@ -9,46 +9,44 @@
     <title>@yield('code') — @yield('title') | YaJasa</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-surface-subtle text-ink antialiased">
-    <header class="border-b border-border bg-white">
-        <div class="mx-auto flex h-[68px] max-w-4xl items-center justify-between px-4 sm:px-6">
-            <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5">
-                <svg class="h-8 w-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect width="32" height="32" rx="7" fill="#0A2E63" />
-                    <path d="M9 10L16 18.5L23 10" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M16 18.5V23.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" />
-                    <circle cx="23.5" cy="22.5" r="3" fill="#F57C00" />
-                </svg>
-                <span class="text-xl font-extrabold tracking-tight text-brand-navy">Ya<span class="text-brand-blue">Jasa</span></span>
+<body class="flex min-h-screen flex-col bg-slate-50 text-ink antialiased">
+    <header class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6 md:h-20">
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5" aria-label="Beranda YaJasa">
+                @if (file_exists(public_path('images/logo-yajasa.png')))
+                    <img src="{{ asset('images/logo-yajasa.png') }}" alt="Logo YaJasa" width="140" height="34" class="h-8 w-auto sm:h-9">
+                @else
+                    <span class="text-xl font-extrabold tracking-tight"><span class="text-brand-navy">yajasa</span><span class="text-brand-accent">.id</span></span>
+                @endif
             </a>
-            <a href="{{ url('/') }}" class="text-sm font-semibold text-brand-blue hover:text-brand-blue-dark">Beranda &rarr;</a>
+            <a href="{{ url('/') }}" class="text-sm font-semibold text-brand-blue hover:text-brand-navy">Beranda &rarr;</a>
         </div>
     </header>
 
     <main class="mx-auto flex w-full max-w-4xl flex-1 items-center px-4 py-16 sm:px-6">
-        <div class="w-full rounded-lg border border-border bg-white p-8 sm:p-10">
-            <p class="inline-flex rounded border border-[#FED7AA] bg-brand-accent-soft px-2.5 py-1 text-xs font-bold tracking-wider text-brand-accent-text num-tabular">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-[var(--shadow-soft)] sm:p-10">
+            <p class="inline-flex rounded-full border border-orange-200 bg-brand-accent-soft px-3 py-1 text-xs font-bold tracking-wider text-brand-accent-text num-tabular">
                 ERROR @yield('code')
             </p>
-            <h1 class="mt-4 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">@yield('title')</h1>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">@yield('message')</p>
+            <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">@yield('title')</h1>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">@yield('message')</p>
 
             <div class="mt-7 flex flex-wrap gap-3">
-                <a href="{{ url('/') }}" class="inline-flex items-center justify-center rounded-md bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-accent-dark">
+                <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-accent-btn px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-accent-btn-hover">
                     Kembali ke Beranda
                 </a>
-                <a href="{{ url('/lacak') }}" class="inline-flex items-center justify-center rounded-md border border-border-strong bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-surface-subtle">
-                    Lacak Tiket
+                <a href="{{ url('/lacak') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-slate-50">
+                    Cek Pesanan
                 </a>
             </div>
         </div>
     </main>
 
-    <footer class="border-t border-border bg-white">
-        <div class="mx-auto flex max-w-4xl flex-col justify-between gap-2 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6">
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-4xl flex-col justify-between gap-2 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6">
             <span>{{ config('yajasa.brand.name') }} ({{ config('yajasa.brand.domain') }}) &middot; {{ config('yajasa.brand.address') }}</span>
-            <a href="https://wa.me/{{ config('yajasa.brand.whatsapp_number') }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-blue hover:text-brand-blue-dark num-tabular">
-                WhatsApp: {{ config('yajasa.brand.phone_display') }}
+            <a href="https://wa.me/{{ config('yajasa.brand.whatsapp_number') }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-blue hover:text-brand-accent-text num-tabular">
+                WA: {{ config('yajasa.brand.phone_display') }}
             </a>
         </div>
     </footer>

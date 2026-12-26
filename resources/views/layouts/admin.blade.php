@@ -9,58 +9,89 @@
     <title>@yield('title', 'Panel Admin') | YaJasa</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-surface-subtle text-ink antialiased">
-    <header class="border-b border-[#1E447A] bg-brand-navy text-white">
+<body class="min-h-screen bg-slate-50 text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-brand-navy text-white">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <div class="flex items-center gap-6">
-                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2">
-                    <svg class="h-7 w-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                        <rect width="32" height="32" rx="7" fill="#FFFFFF" />
-                        <path d="M9 10L16 18.5L23 10" stroke="#0A2E63" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M16 18.5V23.5" stroke="#0A2E63" stroke-width="2.75" stroke-linecap="round" />
-                        <circle cx="23.5" cy="22.5" r="3" fill="#F57C00" />
-                    </svg>
-                    <span class="text-base font-extrabold tracking-tight text-white">YaJasa <span class="font-medium text-[#CBD5E1]">Admin</span></span>
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex shrink-0 items-center gap-2.5" aria-label="Dashboard Admin YaJasa">
+                    @if (file_exists(public_path('images/logo-yajasa-light.png')))
+                        <img src="{{ asset('images/logo-yajasa-light.png') }}" alt="Logo YaJasa" width="128" height="32" class="h-7 w-auto sm:h-8">
+                    @else
+                        <span class="text-lg font-extrabold tracking-tight"><span class="text-white">yajasa</span><span class="text-[#FDBA74]">.id</span></span>
+                    @endif
+                    <span class="hidden rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FDBA74] sm:inline-flex">Admin</span>
                 </a>
 
-                <nav class="flex flex-wrap items-center gap-1" aria-label="Navigasi panel admin">
+                <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi panel admin">
                     <a href="{{ route('admin.dashboard') }}" @class([
-                        'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                        'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
                         'bg-white/15 text-white' => request()->routeIs('admin.dashboard'),
-                        'text-[#CBD5E1] hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.dashboard'),
+                        'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.dashboard'),
                     ])>Dashboard</a>
                     <a href="{{ route('admin.router.index') }}" @class([
-                        'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                        'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
                         'bg-white/15 text-white' => request()->routeIs('admin.router.*'),
-                        'text-[#CBD5E1] hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.router.*'),
+                        'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.router.*'),
                     ])>Router</a>
                     <a href="{{ route('admin.orders.index') }}" @class([
-                        'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                        'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
                         'bg-white/15 text-white' => request()->routeIs('admin.orders.*'),
-                        'text-[#CBD5E1] hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.orders.*'),
+                        'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.orders.*'),
                     ])>Pesanan</a>
                     <a href="{{ route('admin.vendors.index') }}" @class([
-                        'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                        'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
                         'bg-white/15 text-white' => request()->routeIs('admin.vendors.*'),
-                        'text-[#CBD5E1] hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.vendors.*'),
-                    ])>Kurasi Mitra</a>
+                        'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.vendors.*'),
+                    ])>Mitra</a>
                     <a href="{{ route('admin.logs.index') }}" @class([
-                        'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                        'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
                         'bg-white/15 text-white' => request()->routeIs('admin.logs.*'),
-                        'text-[#CBD5E1] hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.logs.*'),
+                        'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('admin.logs.*'),
                     ])>Audit Log</a>
                 </nav>
             </div>
 
             <div class="flex items-center gap-3">
-                <a href="{{ route('home') }}" target="_blank" class="hidden text-xs font-medium text-[#CBD5E1] hover:text-white sm:inline">Lihat Situs &nearr;</a>
-                <form action="{{ route('admin.logout') }}" method="POST">
+                <a href="{{ route('home') }}" target="_blank" class="hidden text-xs font-semibold text-slate-200 hover:text-white sm:inline">Lihat Situs &nearr;</a>
+                <form action="{{ route('admin.logout') }}" method="POST" class="hidden md:block">
                     @csrf
-                    <button type="submit" class="rounded-md border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
+                    <button type="submit" class="inline-flex min-h-10 items-center rounded-xl border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
                         Keluar
                     </button>
                 </form>
+
+                <button
+                    type="button"
+                    data-nav-toggle
+                    aria-expanded="false"
+                    aria-controls="admin-nav-drawer"
+                    aria-label="Buka menu panel admin"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10 md:hidden"
+                >
+                    <svg data-icon-open class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg data-icon-close class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </button>
             </div>
+        </div>
+
+        <div id="admin-nav-drawer" data-nav-drawer class="hidden border-t border-white/10 bg-brand-navy md:hidden">
+            <nav class="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6" aria-label="Navigasi seluler admin">
+                <a href="{{ route('admin.dashboard') }}" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
+                <a href="{{ route('admin.router.index') }}" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10">Router</a>
+                <a href="{{ route('admin.orders.index') }}" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10">Pesanan</a>
+                <a href="{{ route('admin.vendors.index') }}" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10">Mitra</a>
+                <a href="{{ route('admin.logs.index') }}" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10">Audit Log</a>
+                <form action="{{ route('admin.logout') }}" method="POST" class="border-t border-white/10 pt-2">
+                    @csrf
+                    <button type="submit" class="flex min-h-11 w-full items-center justify-center rounded-xl border border-white/25 bg-white/10 text-sm font-semibold text-white">
+                        Keluar
+                    </button>
+                </form>
+            </nav>
         </div>
     </header>
 

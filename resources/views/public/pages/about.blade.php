@@ -4,7 +4,7 @@
 @section('meta_description', 'YaJasa adalah platform direktori dan penghubung jasa lokal mandiri yang berlokasi di Cilangkap, Cipayung, Jakarta Timur.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -26,7 +26,7 @@
                 </p>
             </div>
 
-            <div class="rounded-lg border border-border bg-surface-subtle p-6">
+            <div class="rounded-2xl border border-border bg-surface-subtle p-6 shadow-[var(--shadow-card)]">
                 <h2 class="text-lg font-bold text-brand-navy">Identitas &amp; Alamat Resmi</h2>
                 <dl class="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                     <div>
@@ -49,8 +49,9 @@
             </div>
 
             <div class="flex flex-wrap gap-3">
-                <x-ui.button href="{{ route('orders.create') }}" variant="accent">Pesan Jasa</x-ui.button>
-                <x-ui.button href="{{ route('pages.contact') }}" variant="outline">Hubungi Kami</x-ui.button>
+                <x-ui.button href="{{ route('orders.create') }}" variant="accent" class="rounded-xl">Pesan Jasa</x-ui.button>
+                <x-ui.button href="{{ route('partner.register') }}" variant="navy" class="rounded-xl">Daftar Jadi Mitra</x-ui.button>
+                <x-ui.button href="{{ route('pages.contact') }}" variant="outline" class="rounded-xl">Hubungi Kami</x-ui.button>
             </div>
         </div>
     </section>

@@ -25,14 +25,14 @@
     @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-surface text-ink antialiased">
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-surface text-ink antialiased selection:bg-brand-accent/20 selection:text-brand-navy">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Lewati ke konten utama
     </a>
 
     <x-navbar />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="flex-1 pb-6 sm:pb-0">
         @yield('content')
     </main>
 

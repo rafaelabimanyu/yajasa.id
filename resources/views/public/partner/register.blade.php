@@ -5,24 +5,42 @@
 @section('wa_message', 'Halo YaJasa, saya pemilik usaha jasa dan ingin berkonsultasi mengenai pendaftaran serta verifikasi mitra di yajasa.id.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
                 ['label' => 'Gabung Mitra'],
             ]" />
 
-            <h1 class="mt-4 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">Gabung Sebagai Mitra YaJasa</h1>
+            <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">Gabung Jadi Mitra YaJasa</h1>
             <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-                Daftarkan usaha jasa Anda. Seluruh pendaftar melalui proses verifikasi admin sebelum tampil di direktori publik dan menerima penugasan bergilir.
+                Fokus kerjakan pekerjaan dengan rapi. Tanpa perang harga dan tanpa rebutan nomor pelanggan—setiap tawaran masuk melalui rotasi 1:1 sesuai wilayah dan keahlian Anda.
             </p>
         </div>
     </section>
 
     <section class="bg-white">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-12 lg:px-8">
-            {{-- Informasi Tahap Verifikasi --}}
+            {{-- Nilai Kemitraan & Tahap Kurasi --}}
             <aside class="space-y-6 lg:col-span-4">
+                <div class="rounded-2xl border border-brand-navy/15 bg-brand-navy p-6 text-white shadow-[var(--shadow-card)]">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#FDBA74]">Kenapa Bergabung</p>
+                    <ul class="mt-4 space-y-3 text-sm text-[#CBD5E1]">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#FDBA74]" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                            <span><strong class="text-white">Anti perang harga:</strong> satu tiket hanya ditawarkan ke satu usaha mitra per giliran.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#FDBA74]" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                            <span><strong class="text-white">Kendali jadwal penuh:</strong> atur status siap terima tugas atau nonaktif kapan saja.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#FDBA74]" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                            <span><strong class="text-white">Reputasi asli:</strong> ulasan terverifikasi tampil di profil direktori usaha Anda.</span>
+                        </li>
+                    </ul>
+                </div>
+
                 <div>
                     <h2 class="text-lg font-bold text-brand-navy">Tahap Pendaftaran &amp; Kurasi</h2>
                     <ol class="mt-4 space-y-4">
@@ -60,7 +78,7 @@
             </aside>
 
             {{-- Form Pendaftaran Mandiri Mitra --}}
-            <form action="{{ route('partner.store') }}" method="POST" class="space-y-6 rounded-lg border border-border bg-white p-6 lg:col-span-8">
+            <form action="{{ route('partner.store') }}" method="POST" class="space-y-6 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)] lg:col-span-8">
                 @csrf
                 <div class="hidden" aria-hidden="true">
                     <label for="partner-website">Jangan diisi</label>
@@ -105,7 +123,7 @@
                         <span class="block text-sm font-medium text-ink">Kategori Keahlian <span class="text-status-danger">*</span></span>
                         <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             @foreach ($categories as $category)
-                                <label class="flex items-center gap-2.5 rounded-md border border-border bg-surface-subtle px-3 py-2 text-sm text-ink hover:border-brand-blue/50">
+                                <label class="flex min-h-11 items-center gap-2.5 rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink hover:border-brand-blue/50">
                                     <input
                                         type="checkbox"
                                         name="categories[]"
@@ -126,7 +144,7 @@
                         <span class="block text-sm font-medium text-ink">Wilayah Layanan <span class="text-status-danger">*</span></span>
                         <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             @foreach ($areas as $area)
-                                <label class="flex items-center gap-2.5 rounded-md border border-border bg-surface-subtle px-3 py-2 text-sm text-ink hover:border-brand-blue/50">
+                                <label class="flex min-h-11 items-center gap-2.5 rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink hover:border-brand-blue/50">
                                     <input
                                         type="checkbox"
                                         name="service_areas[]"

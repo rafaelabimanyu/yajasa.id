@@ -4,12 +4,12 @@
 
 @php
     $tones = [
-        'neutral' => 'border-border bg-surface-muted text-ink-secondary',
-        'info' => 'border-status-info-border bg-status-info-bg text-status-info',
-        'success' => 'border-status-success-border bg-status-success-bg text-status-success',
-        'warning' => 'border-status-warning-border bg-status-warning-bg text-status-warning',
-        'danger' => 'border-status-danger-border bg-status-danger-bg text-status-danger',
-        'accent' => 'border-[#FED7AA] bg-brand-accent-soft text-brand-accent-text',
+        'neutral' => 'border-slate-200 bg-slate-100 text-slate-700',
+        'info' => 'border-blue-200 bg-blue-50 text-brand-blue',
+        'success' => 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        'warning' => 'border-amber-200 bg-amber-50 text-amber-800',
+        'danger' => 'border-rose-200 bg-rose-50 text-rose-700',
+        'accent' => 'border-orange-200 bg-brand-accent-soft text-brand-accent-text',
     ];
 
     $classes = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold '.($tones[$tone] ?? $tones['neutral']);

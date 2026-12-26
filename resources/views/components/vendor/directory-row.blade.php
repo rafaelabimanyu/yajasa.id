@@ -21,7 +21,7 @@
     <td class="px-4 py-4 align-top">
         <div class="flex flex-wrap gap-1.5">
             @foreach ($categories->take(2) as $category)
-                <a href="{{ url('/kategori/'.$category->slug) }}" class="rounded border border-border bg-white px-2 py-0.5 text-xs font-medium text-ink-secondary hover:border-brand-blue hover:text-brand-blue">
+                <a href="{{ url('/kategori/'.$category->slug) }}" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700 transition-colors hover:border-brand-blue hover:bg-blue-50 hover:text-brand-blue">
                     {{ $category->name }}
                 </a>
             @endforeach
@@ -53,7 +53,7 @@
         <x-vendor.verification-badge :status="$vendor->verification_status" />
     </td>
     <td class="px-4 py-4 text-right align-top whitespace-nowrap">
-        <a href="{{ url('/mitra/'.$vendor->slug) }}" class="text-sm font-semibold text-brand-blue hover:text-brand-blue-dark">
+        <a href="{{ url('/mitra/'.$vendor->slug) }}" class="text-sm font-semibold text-brand-blue hover:text-brand-navy">
             Profil &rarr;
         </a>
     </td>

@@ -13,7 +13,7 @@
         <x-ui.button href="{{ route('admin.orders.index') }}" variant="outline" size="sm">Semua Pesanan</x-ui.button>
     </div>
 
-    <div class="mt-6 overflow-x-auto rounded-lg border border-border bg-white">
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
         @if ($queueOrders->isNotEmpty())
             <table class="min-w-full divide-y divide-border text-left text-sm">
                 <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">

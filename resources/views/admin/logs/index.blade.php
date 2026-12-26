@@ -20,7 +20,7 @@
         </form>
     </div>
 
-    <div class="mt-6 overflow-x-auto rounded-lg border border-border bg-white">
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]">
         @if ($logs->isNotEmpty())
             <table class="min-w-full divide-y divide-border text-left text-xs">
                 <thead class="bg-surface-subtle font-semibold uppercase tracking-wider text-ink-muted">

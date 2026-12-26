@@ -11,7 +11,7 @@
         <x-vendor.verification-badge :status="$vendor->verification_status" />
     </div>
 
-    <form action="{{ route('mitra.profile.update') }}" method="POST" class="mt-6 space-y-6 rounded-lg border border-border bg-white p-6">
+    <form action="{{ route('mitra.profile.update') }}" method="POST" class="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
         @csrf
         @method('PATCH')
 

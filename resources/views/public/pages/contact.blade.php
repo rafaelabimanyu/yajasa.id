@@ -21,7 +21,7 @@
 @endpush
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -37,7 +37,7 @@
     <section class="bg-white">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="space-y-6 lg:col-span-5">
-                <div class="rounded-lg border border-border bg-surface-subtle p-6">
+                <div class="rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)]">
                     <h2 class="text-base font-bold text-brand-navy">Informasi Kantor &amp; Layanan</h2>
                     <dl class="mt-4 space-y-4 text-sm">
                         <div>
@@ -46,7 +46,7 @@
                         </div>
                         <div>
                             <dt class="font-medium text-ink-muted">Telepon / WhatsApp</dt>
-                            <dd class="mt-0.5">
+                            <dd class="mt-1 flex flex-wrap items-center gap-2">
                                 <a
                                     href="{{ 'https://wa.me/'.config('yajasa.brand.whatsapp_number').'?text='.rawurlencode('Halo YaJasa, saya ingin bertanya tentang layanan jasa di yajasa.id.') }}"
                                     target="_blank"
@@ -55,6 +55,13 @@
                                 >
                                     {{ config('yajasa.brand.phone_display') }}
                                 </a>
+                                <button
+                                    type="button"
+                                    data-copy-phone="{{ config('yajasa.brand.phone_display') }}"
+                                    class="rounded-lg border border-border-strong bg-surface-subtle px-2.5 py-1 text-xs font-semibold text-brand-navy transition-colors hover:bg-white"
+                                >
+                                    Salin Nomor
+                                </button>
                             </dd>
                         </div>
                         <div>
@@ -71,7 +78,7 @@
                 </div>
             </div>
 
-            <div class="rounded-lg border border-border bg-white p-6 lg:col-span-7">
+            <div class="rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)] lg:col-span-7">
                 <h2 class="text-lg font-bold text-brand-navy">Kirim Pesan</h2>
 
                 @if (session('success'))

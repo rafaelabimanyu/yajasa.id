@@ -22,7 +22,7 @@
 @endpush
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -37,7 +37,7 @@
 
     <section class="bg-white">
         <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-            <div class="divide-y divide-border overflow-hidden rounded-lg border border-border">
+            <div class="divide-y divide-border overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
                 @foreach ($faqs as $index => $faq)
                     <details class="group bg-white" @if ($index === 0) open @endif>
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-brand-navy hover:bg-surface-subtle sm:text-base">
@@ -69,7 +69,8 @@
                     >
                         Chat WhatsApp
                     </x-ui.button>
-                    <x-ui.button href="{{ route('pages.contact') }}" variant="outline" size="sm">Kirim Pesan</x-ui.button>
+                    <x-ui.button href="{{ route('pages.contact') }}" variant="outline" size="sm" class="rounded-xl">Kirim Pesan</x-ui.button>
+                    <x-ui.button href="{{ route('partner.register') }}" variant="navy" size="sm" class="rounded-xl">Gabung Mitra</x-ui.button>
                 </div>
             </div>
         </div>

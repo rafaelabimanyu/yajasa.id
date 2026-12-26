@@ -16,10 +16,11 @@ Dokumen ini menjadi acuan tunggal (*single source of truth*) untuk warna, tipogr
 | Secondary Blue | `--color-brand-blue` | `#0F4C9C` | Tautan aktif, tombol primer alternatif, aksen ikon informasi, *focus ring* |
 | Secondary Blue Hover | `--color-brand-blue-dark` | `#0C3D7D` | State `:hover` tautan / tombol biru |
 | Secondary Blue Soft | `--color-brand-blue-soft` | `#EFF6FF` | Latar *callout* informasi, *badge* status `offered`/info, sorotan baris |
-| Accent Orange | `--color-brand-accent` | `#F57C00` | Tombol CTA utama (dengan teks gelap `#0A2E63`/`#0F172A`), garis aksen tipis, penanda aktif |
-| Accent Orange Hover | `--color-brand-accent-dark` | `#DC6E00` | State `:hover` tombol aksen oranye |
-| Accent Orange Text | `--color-brand-accent-text` | `#BF360C` | Teks aksen oranye di atas latar putih (memenuhi WCAG AA) |
-| Accent Orange Soft | `--color-brand-accent-soft` | `#FFF7ED` | Latar *highlight* halus untuk *warning* ringan atau *tag* prioritas |
+| Accent Orange | `--color-brand-accent` | `#F57C00` | Garis aksen, ikon, sorotan kata pada judul besar |
+| Accent Orange Button | `--color-brand-accent-btn` | `#EA580C` | Latar tombol CTA utama dengan teks putih bersih (`text-white`) |
+| Accent Orange Button Hover | `--color-brand-accent-btn-hover` | `#D95B00` | State `:hover` tombol CTA oranye |
+| Accent Orange Text | `--color-brand-accent-text` | `#C2410C` | Teks *eyebrow* & aksen oranye di atas latar putih |
+| Accent Orange Soft | `--color-brand-accent-soft` | `#FFF4E8` | Latar *highlight* halus untuk *badge* / ikon |
 
 ### Permukaan & Netral (Light-Dominant)
 | Peran | Nama Token | Hex | Kegunaan |
@@ -49,10 +50,8 @@ Dokumen ini menjadi acuan tunggal (*single source of truth*) untuk warna, tipogr
 | `#0F4C9C` di `#FFFFFF` | `8.29:1` | Lulus AAA | Aman untuk tautan & teks penekanan |
 | `#FFFFFF` di `#0A2E63` | `13.26:1` | Lulus AAA | Footer, *badge* gelap, tombol navy |
 | `#FFFFFF` di `#0F4C9C` | `8.29:1` | Lulus AAA | Tombol biru sekunder |
-| `#0A2E63` di `#F57C00` | `4.90:1` | **Lulus AA** | **Wajib** dipakai pada tombol CTA berlatar `#F57C00` |
-| `#0F172A` di `#F57C00` | `6.58:1` | **Lulus AA+** | Alternatif teks sangat tegas pada tombol `#F57C00` |
-| `#FFFFFF` di `#F57C00` | `2.70:1` | **GAGAL AA** | **Dilarang** untuk teks pada tombol oranye |
-| `#BF360C` di `#FFFFFF` | `5.60:1` | **Lulus AA** | Wajib bila memerlukan *link*/teks bernuansa oranye di latar putih |
+| `#FFFFFF` di `#EA580C` | `3.56:1` | Lulus AA UI / Teks Tebal | Standar tombol CTA oranye bersih sesuai keputusan desain v2.2 (segar & selaras prototipe) |
+| `#C2410C` di `#FFFFFF` | `5.18:1` | **Lulus AA** | Warna teks *eyebrow* & tautan aksen oranye di latar putih |
 
 ### Definisi Token Tailwind v4 (`resources/css/app.css`)
 Saat ini repository masih memakai `Instrument Sans` di `vite.config.js` dan `resources/css/app.css`. Pada tahap implementasi fondasi, perbarui `vite.config.js` agar memuat `Plus Jakarta Sans` (bobot `400, 500, 600, 700, 800`) dan gunakan blok `@theme` berikut:
@@ -88,9 +87,18 @@ Saat ini repository masih memakai `Instrument Sans` di `vite.config.js` dan `res
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
 
     --shadow-subtle: 0 1px 2px 0 rgb(10 46 99 / 0.05);
+    --shadow-card: 0 4px 20px -4px rgb(15 23 42 / 0.06);
+    --shadow-soft: 0 10px 30px -10px rgb(10 46 99 / 0.10);
     --shadow-floating: 0 8px 24px -6px rgb(10 46 99 / 0.16);
+}
+
+@utility hero-dot-grid {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
 @layer base {
@@ -139,8 +147,13 @@ Saat ini repository masih memakai `Instrument Sans` di `vite.config.js` dan `res
 - **Lebar Bacaan Editorial:** `max-w-3xl` untuk artikel `/tentang-kami`, `/bantuan`, dan blok penjelasan panjang.
 - **Jarak Antar Section:** `py-12 md:py-16 lg:py-20` (lega namun tidak membuang ruang layar di *mobile*).
 - **Jarak Antar Elemen:** Skala 4px (`gap-2` = 8px, `gap-4` = 16px, `gap-6` = 24px, `gap-8` = 32px).
-- **Elevation:** Prioritaskan *flat border* `1px solid #E2E8F0` di atas `#FFFFFF` / `#F8FAFC`. Hindari *drop-shadow* tebal di setiap kotak; gunakan `--shadow-floating` hanya untuk *dropdown*, *sticky navbar* saat di-scroll, dan tombol WA melayang.
-- **Border Radius:** Konsisten moderat (`rounded-md` / `8px` untuk tombol & input, `rounded-lg` / `12px` untuk panel & kontainer tabel). Hindari *pill* berlebihan kecuali untuk *status badge* pendek.
+- **Elevation:** Prioritaskan *flat border* `1px solid #E2E8F0` di atas `#FFFFFF` / `#F8FAFC`. Gunakan `--shadow-card` untuk panel konten utama, `--shadow-soft` untuk *quick-request bar* dan banner kemitraan, serta `--shadow-floating` untuk tombol WA melayang.
+- **Dot-Grid Hero:** Pola `.hero-dot-grid` (`radial-gradient(#cbd5e1 1px, transparent 1px)` dengan `background-size: 24px 24px` pada opasitas halus) hanya diizinkan pada latar hero publik untuk memberi tekstur hangat tanpa *floating blobs*.
+- **Border Radius:** Konsisten moderat-hangat (`rounded-md`/`rounded-xl` untuk tombol & input, `rounded-2xl` untuk *panel*, *quick-request bar*, dan kontainer tabel utama, serta `rounded-3xl` khusus banner kemitraan navy).
+- **Arah Layout Beranda (Simpel & Tenang):** Menggunakan *hero* tengah bersih (`.hero-dot-grid` halus) + *Quick Request Bar* 1 baris, kategori `grid-cols-2 md:grid-cols-4`, cara kerja 3 kartu sejajar bernomor, blok *Mengapa yajasa.id* (5/7 dengan grid 2×2), area *chips* + 4 kotak metrik aktual DB, banner kemitraan navy sederhana, blok kontak Cilangkap (5/7), dan footer 4 kolom. Tidak menggunakan *asymmetric split hero*, kartu simulasi UI, *bento grid*, atau *tab widget* ramai.
+- **Target Sentuh Mobile:** Seluruh tombol aksi utama, input, select, dan *chip* filter memiliki tinggi sentuh minimal `44px` (`min-h-11`), dengan jarak aman bawah pada footer (`pb-24 lg:pb-8`) agar tombol WhatsApp melayang tidak menutupi tautan.
+- **Catatan Tombol Oranye:** Sesuai arahan desain terbaru, tombol CTA utama menggunakan `--color-brand-accent-btn` (`#EA580C`, hover `#D95B00`) dengan teks putih bersih (`text-white`) di seluruh area aplikasi (Publik, Auth, Portal Mitra, Panel Admin, dan Error) agar tampilan seragam dan segar.
+- **Standar Lintas Area:** Seluruh area aplikasi memakai bahasa visual yang sama: permukaan terang `#FFFFFF`/`#F8FAFC`, `border-slate-200`, kartu `rounded-2xl` + `--shadow-card`, tombol/input `rounded-xl` (`min-h-11`), header sticky dengan logo resmi `logo-yajasa.png` / `logo-yajasa-light.png` + drawer mobile aksesibel, warna status semantik tenang (`emerald`, `amber`, `rose`, `blue`), `tabular-nums`, dan `0` emoji.
 
 ---
 

@@ -52,8 +52,18 @@ class PageController extends Controller
             ],
             [
                 'group' => 'Mitra & Penugasan',
+                'question' => 'Apakah saya bisa menolak tawaran saat tim sedang penuh?',
+                'answer' => 'Bisa. Anda cukup menekan Tolak dengan alasan singkat agar tiket langsung dialihkan ke mitra berikutnya, atau menonaktifkan sakelar Siap Terima Tugas di panel mitra.',
+            ],
+            [
+                'group' => 'Mitra & Penugasan',
+                'question' => 'Apakah mitra harus ikut perang harga atau rebutan nomor pelanggan?',
+                'answer' => 'Tidak. YaJasa menerapkan rotasi satu mitra per pesanan berdasarkan urutan paling lama menunggu, sehingga kualitas pengerjaan dan ketepatan jadwal menjadi fokus utama.',
+            ],
+            [
+                'group' => 'Mitra & Penugasan',
                 'question' => 'Bagaimana cara bergabung menjadi mitra YaJasa?',
-                'answer' => 'Pelajari persyaratan di halaman Gabung Mitra atau hubungi WhatsApp resmi 0812-9205-9125. Seluruh calon mitra melalui tahap verifikasi admin sebelum tampil di direktori publik.',
+                'answer' => 'Lengkapi formulir di halaman Gabung Mitra atau hubungi WhatsApp resmi 0812-9205-9125. Seluruh calon mitra melalui tahap verifikasi admin sebelum tampil di direktori publik.',
             ],
         ];
 

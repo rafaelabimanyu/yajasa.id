@@ -4,7 +4,7 @@
 @section('meta_description', 'Pelajari alur pemesanan, sistem rotasi satu mitra, penyamaran kontak sebelum deal, dan pelacakan tiket di YaJasa.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -68,7 +68,7 @@
     <section class="bg-surface-subtle">
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <h2 class="text-xl font-bold text-brand-navy">Transparansi Data Sebelum &amp; Sesudah Diterima</h2>
-            <div class="mt-6 overflow-x-auto rounded-lg border border-border bg-white">
+            <div class="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-[var(--shadow-card)]">
                 <table class="min-w-full divide-y divide-border text-left text-sm">
                     <thead class="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">
                         <tr>

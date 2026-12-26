@@ -12,7 +12,7 @@
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section class="space-y-6 rounded-lg border border-border bg-white p-6 lg:col-span-7">
+        <section class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)] lg:col-span-7">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <x-order.ticket-code :code="$order->ticket_code" />
                 @if ($assignment->status === \App\Enums\AssignmentStatus::Offered)
@@ -48,7 +48,7 @@
             </dl>
 
             {{-- Panel Kontak Pelanggan (Tersamarkan sebelum accepted) --}}
-            <div class="rounded-lg border border-border bg-surface-subtle p-5">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="text-sm font-bold text-brand-navy">Informasi Kontak Pelanggan</h2>
                     @if ($customerView['is_unmasked'])
@@ -87,7 +87,7 @@
 
         <aside class="space-y-5 lg:col-span-5">
             @if ($canRespond)
-                <section class="rounded-lg border border-border bg-white p-6">
+                <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)]">
                     <h2 class="text-base font-bold text-brand-navy">Respons Penawaran</h2>
                     <p class="mt-1 text-xs text-ink-secondary">Terima untuk membuka kontak pelanggan, atau tolak dengan alasan singkat agar tiket dialihkan ke giliran berikutnya.</p>
 
@@ -107,7 +107,7 @@
             @endif
 
             @if ($canUpdateWork)
-                <section class="rounded-lg border border-border bg-white p-6">
+                <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)]">
                     <h2 class="text-base font-bold text-brand-navy">Perbarui Status Pekerjaan</h2>
                     <form action="{{ route('mitra.assignments.update-status', $assignment) }}" method="POST" enctype="multipart/form-data" class="mt-4 space-y-4">
                         @csrf

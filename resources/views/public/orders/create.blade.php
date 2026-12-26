@@ -4,7 +4,7 @@
 @section('meta_description', 'Isi formulir pemesanan jasa di YaJasa dan dapatkan kode tiket untuk memantau proses penugasan mitra secara transparan.')
 
 @section('content')
-    <section class="border-b border-border bg-surface-subtle">
+    <section class="border-b border-slate-200 bg-slate-50">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <x-layout.breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
@@ -34,7 +34,7 @@
                 @endif
 
                 {{-- 1. Layanan & Area --}}
-                <fieldset class="space-y-4 rounded-lg border border-border p-6">
+                <fieldset class="space-y-4 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)]">
                     <legend class="px-2 text-sm font-bold text-brand-navy">1. Layanan &amp; Area</legend>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <x-ui.select name="category_id" label="Kategori Layanan" required>
@@ -60,7 +60,7 @@
                 </fieldset>
 
                 {{-- 2. Detail Pekerjaan --}}
-                <fieldset class="space-y-4 rounded-lg border border-border p-6">
+                <fieldset class="space-y-4 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)]">
                     <legend class="px-2 text-sm font-bold text-brand-navy">2. Detail Pekerjaan</legend>
                     <x-ui.textarea name="problem_summary" label="Uraian Pekerjaan / Keluhan" rows="4" required placeholder="Jelaskan kondisi, jenis unit/pekerjaan, dan informasi penting lain..." />
 
@@ -81,7 +81,7 @@
                 </fieldset>
 
                 {{-- 3. Data Pemesan --}}
-                <fieldset class="space-y-4 rounded-lg border border-border p-6">
+                <fieldset class="space-y-4 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-card)]">
                     <legend class="px-2 text-sm font-bold text-brand-navy">3. Data Pemesan</legend>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <x-ui.input name="customer_name" label="Nama Lengkap" required autocomplete="name" />
@@ -104,7 +104,7 @@
             </form>
 
             <aside class="space-y-5 lg:col-span-4">
-                <div class="rounded-lg border border-border bg-surface-subtle p-6">
+                <div class="rounded-2xl border border-border bg-surface-subtle p-6">
                     <h2 class="text-base font-bold text-brand-navy">Yang Terjadi Setelah Submit</h2>
                     <ol class="mt-4 space-y-3 text-sm text-ink-secondary">
                         <li class="flex gap-2.5"><span class="font-bold text-brand-accent-text num-tabular">01</span><span>Sistem membuat kode tiket unik <code class="font-mono text-xs font-semibold text-brand-navy">YJ-YYYYMMDD-XXXX</code>.</span></li>
