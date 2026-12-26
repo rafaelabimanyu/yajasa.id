@@ -108,10 +108,10 @@ resources/views/
     │   ├── empty-state.blade.php
     │   ├── skeleton.blade.php
     │   └── pagination.blade.php
+    ├── navbar.blade.php
+    ├── footer.blade.php
+    ├── wa-floating.blade.php
     ├── layout/
-    │   ├── navbar.blade.php
-    │   ├── footer.blade.php
-    │   ├── whatsapp-fab.blade.php
     │   └── breadcrumb.blade.php
     ├── order/
     │   ├── status-badge.blade.php

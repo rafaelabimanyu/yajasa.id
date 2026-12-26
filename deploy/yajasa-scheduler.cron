@@ -1,0 +1,9 @@
+# Jadwal cron scheduler Laravel YaJasa (yajasa.id)
+# Wajib untuk menjalankan perintah yajasa:expire-offers setiap menit.
+# Pasang di: /etc/cron.d/yajasa-scheduler (chmod 644, pemilik root:root)
+# Atau via: crontab -e -u www-data
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+* * * * * www-data cd /var/www/yajasa.id && /usr/bin/php artisan schedule:run >> /dev/null 2>&1

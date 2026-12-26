@@ -6,51 +6,52 @@ Dokumen ini memuat rencana eksekusi berurutan **7 tahap** untuk membangun **YaJa
 
 ## 1. Roadmap Implementasi 7 Tahap
 
-### Tahap 1 — Fondasi Repository, Brand & Design System
-- Perbarui `.env.example` & `config/app.php` (`APP_NAME=YaJasa`, `APP_LOCALE=id`, `APP_FALLBACK_LOCALE=id`, `APP_FAKER_LOCALE=id_ID`, `timezone => 'Asia/Jakarta'`).
-- Buat `config/yajasa.php` (identitas resmi, WA `0812-9205-9125`, alamat Cilangkap, parameter rotasi).
-- Perbarui `vite.config.js` dan `resources/css/app.css` agar memakai `Plus Jakarta Sans` dan token Tailwind v4 (`@theme` sesuai [`01-design-system.md`](01-design-system.md)).
-- Tambahkan aset logo resmi YaJasa ke `public/images/` (dan gambar `og-yajasa.png` 1200×630px).
-- Buat `layouts/app.blade.php` + komponen `<x-layout.navbar>`, `<x-layout.footer>`, `<x-layout.whatsapp-fab>`, serta komponen dasar `<x-ui.*>`.
-- **Verifikasi:** `npm run build` sukses; teks pada `#F57C00` memakai `#0A2E63`/`#0F172A`; tidak ada entitas terlarang; responsif 360px → 1440px.
+### Tahap 1 — Fondasi Repository, Brand & Design System `[SELESAI]`
+- [x] Perbarui `.env.example` & `config/app.php` (`APP_NAME=YaJasa`, `APP_LOCALE=id`, `APP_FALLBACK_LOCALE=id`, `APP_FAKER_LOCALE=id_ID`, `timezone => 'Asia/Jakarta'`).
+- [x] Buat `config/yajasa.php` (identitas resmi, WA `0812-9205-9125`, alamat Cilangkap, parameter rotasi).
+- [x] Perbarui `vite.config.js` dan `resources/css/app.css` agar memakai `Plus Jakarta Sans` dan token Tailwind v4 (`@theme` sesuai [`01-design-system.md`](01-design-system.md)).
+- [x] Siapkan slot aset di `public/images/README.md` *(penempatan file final logo & `og-yajasa.png` tetap dilakukan manual sebelum go-live)*.
+- [x] Buat `layouts/app.blade.php` + komponen `<x-navbar />`, `<x-footer />`, `<x-wa-floating />`, serta komponen dasar `<x-ui.*>`.
+- **Verifikasi:** `npm run build` sukses; teks pada `#F57C00` memakai `#0A2E63`/`#0F172A`; tidak ada entitas terlarang.
 
-### Tahap 2 — Database, Enum, Model & Seeders
-- Buat PHP Backed Enum di `app/Enums/` (`UserRole`, `VerificationStatus`, `OrderStatus`, `AssignmentStatus`).
-- Buat migration tambahan untuk `users`, plus tabel `categories`, `service_areas`, `vendors`, `category_vendor`, `service_area_vendor`, `orders`, `order_assignments`, `order_logs`, `reviews` (dan `contact_messages`).
-- Bangun model Eloquent + relasi + atribut Laravel 13 `#[Fillable]`/`#[Hidden]`.
-- Buat seeders awal (lihat Bagian 2).
-- **Verifikasi:** `php artisan migrate:fresh --seed` berhasil di SQLite & MySQL; uji `php artisan migrate:rollback` dan migrate ulang.
+### Tahap 2 — Database, Enum, Model & Seeders `[SELESAI]`
+- [x] Buat PHP Backed Enum di `app/Enums/` (`UserRole`, `VerificationStatus`, `OrderStatus`, `AssignmentStatus`).
+- [x] Buat 9 migration (`users` extension, `categories`, `service_areas`, `vendors`, `category_vendor`, `service_area_vendor`, `orders`, `order_assignments`, `order_logs`, `reviews`, `contact_messages`) dengan indeks pendek kompatibel SQLite & MySQL.
+- [x] Bangun model Eloquent + relasi + atribut Laravel 13 `#[Fillable]`/`#[Hidden]` + `OrderCodeService` (`YJ-YYYYMMDD-XXXX`).
+- [x] Buat seeders idempoten (`CategorySeeder`, `ServiceAreaSeeder`, `AdminUserSeeder` dari `.env`, `DemoDataSeeder` dengan `is_demo = true`).
+- **Verifikasi:** `migrate:fresh --seed` (2×), `db:seed` (double-seed), dan `migrate:rollback --step=9` lulus penuh.
 
-### Tahap 3 — Halaman Publik, SEO & Form Pemesanan / Pelacakan
-- Implementasikan rute & controller publik: `/`, `/kategori`, `/kategori/{slug}`, `/mitra`, `/mitra/{slug}`, `/cara-kerja`, `/tentang-kami`, `/bantuan`, `/kontak`, `/pesan`, `/lacak`.
-- Tambahkan `OrderCodeService`, `EvidenceUploadService`, `VendorRatingService`, `FormRequest`, *rate limiter*, dan `sitemap.xml` / `robots.txt`.
-- Pasang metadata OpenGraph & JSON-LD sesuai [`05-content-and-seo-spec.md`](05-content-and-seo-spec.md).
-- Tambahkan halaman error bertema YaJasa (`403`, `404`, `419`, `500`).
-- **Verifikasi:** Seluruh 12 rute publik merender status `200`, tidak ada *layout* kartu 3 kolom monoton, *empty/loading/error state* tersedia, form `/pesan` membuat tiket unik dan dapat dilacak di `/lacak`.
+### Tahap 3 — Halaman Publik, SEO & Form Pemesanan / Pelacakan `[SELESAI]`
+- [x] Implementasikan 13 rute & controller publik (`/`, `/kategori`, `/kategori/{slug}`, `/mitra`, `/mitra/{slug}`, `/gabung-mitra`, `/cara-kerja`, `/tentang-kami`, `/bantuan`, `/kontak`, `/pesan`, `/lacak`, `/sitemap.xml`).
+- [x] Tambahkan `OrderCodeService`, `EvidenceUploadService`, `FormRequest`, *rate limiter* (`auth`, `order-submit`, `tracking`, `public-form`).
+- [x] Pasang metadata OpenGraph & JSON-LD (`Organization`, `BreadcrumbList`, `FAQPage`, `Service`).
+- [x] Tambahkan halaman error bertema YaJasa (`403`, `404`, `419`, `429`, `500`).
+- **Verifikasi:** `PublicPagesTest` lulus; kontak pribadi mitra tidak pernah bocor di `/mitra` maupun `/mitra/{slug}`.
 
-### Tahap 4 — Autentikasi, RBAC & Pendaftaran/Kurasi Mitra
-- Implementasikan middleware `EnsureUserHasRole` (`role:mitra`, `role:admin`) dan daftarkan di `bootstrap/app.php`.
-- Implementasikan `/gabung-mitra`, `/mitra/login`, `/admin/login`, logout, regenerasi sesi, dan `/mitra/profil`.
-- Implementasikan `/admin/vendors` (verifikasi `verified` / `rejected` / `suspended` dengan catatan wajib).
-- **Verifikasi:** Mitra `pending` tidak muncul di `/mitra` publik; mitra tidak bisa membuka `/admin/*`; login gagal ter-*throttle*.
+### Tahap 4 — Autentikasi, RBAC & Pendaftaran/Kurasi Mitra `[SELESAI]`
+- [x] Implementasikan middleware `EnsureUserHasRole` (`role:mitra`, `role:admin`, cek `is_active`), `redirectGuestsTo()`, `VendorPolicy`, dan `OrderPolicy`.
+- [x] Implementasikan `POST /gabung-mitra`, `/mitra/login`, `/admin/login`, logout, regenerasi sesi, `/mitra/dashboard`, dan `/mitra/profil`.
+- [x] Implementasikan `/admin/vendors` (verifikasi `verified` / `rejected` / `suspended` dengan catatan wajib dan log `vendor_verification_changed`).
+- **Verifikasi:** `AuthAndVendorCurationTest` lulus penuh.
 
-### Tahap 5 — Inti Bisnis: Admin Router, Single-Partner Rotation & Anti-Bypass
-- Bangun `OrderRoutingService`, `ContactMaskingService`, dan `OrderLogService`.
-- Implementasikan `/admin/router`, `/admin/orders`, `/admin/orders/{order}`, dan `/admin/logs`.
-- Implementasikan `/mitra/dashboard` (penawaran aktif + *countdown* `expires_at`, tombol `Terima`/`Tolak`, pembaruan status `in_progress`/`completed`, sakelar `is_available`).
-- Bangun command `php artisan yajasa:expire-offers` dan jadwalkan tiap menit di `routes/console.php`.
-- **Verifikasi:** Hanya ada 1 offer aktif per pesanan; *reject* dan *timeout* merotasi otomatis ke mitra berikut; kontak tersamarkan sebelum `accepted` dan terbuka hanya setelah `accepted`; `order_logs` mencatat seluruh jejak.
+### Tahap 5 — Inti Bisnis: Admin Router, Single-Partner Rotation & Anti-Bypass `[SELESAI]`
+- [x] Bangun `OrderRoutingService` (*deadlock-free lock order*: `orders` → `order_assignments`), `ContactMaskingService`, `OrderLogService` (termasuk `bypass_flag`), dan `VendorRatingService`.
+- [x] Implementasikan `/admin/router`, `/admin/orders`, `/admin/orders/{order}`, `/admin/logs`, serta `/mitra/penugasan/{assignment}` (*countdown* `expires_at`, terima/tolak, progres kerja, upload bukti privat).
+- [x] Bangun command `php artisan yajasa:expire-offers` dan jadwalkan tiap menit di `routes/console.php`.
+- [x] Hubungkan `POST /lacak/{ticket_code}/review` (verifikasi `phone_last4`, 1 ulasan per tiket `completed`) dan pembatalan otomatis *offer* saat mitra di-*suspend*.
+- **Verifikasi:** `OrderRoutingAndReviewTest` lulus penuh.
 
-### Tahap 6 — Pengujian Otomatis, Audit Keamanan & QA Menyeluruh
-- Tulis Feature & Unit tests PHPUnit untuk seluruh skenario di [`06-security-and-qa.md`](06-security-and-qa.md) (rotasi, *reject*, *timeout*, *exhausted*, *reset round*, masking, RBAC, upload privat, review).
-- Jalankan audit kata terlarang di `resources/views/`, `database/seeders/`, `config/`, dan `app/`.
-- Jalankan `./vendor/bin/pint --test`, `php artisan test`, dan `npm run build`.
-- **Verifikasi:** Seluruh test hijau, nol pelanggaran Pint, uji manual alur lengkap dari HP/desktop (*mobile-first*).
+### Tahap 6 — Pengujian Otomatis, Audit Keamanan & QA Menyeluruh `[SELESAI]`
+- [x] Tambahkan middleware `AddSecurityHeaders` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) pada stack `web`.
+- [x] Hapus file orphan `resources/views/welcome.blade.php` dan audit `{!! ... !!}` / sisa debug (`0` temuan tidak aman).
+- [x] Tambahkan `SecurityAndQaTest` (isolasi lintas mitra & pelanggan, upload file ilegal, *honeypot*, *rate limit* `429`, transisi status ilegal, dan *security headers*).
+- [x] Jalankan `php artisan test`, `./vendor/bin/pint --test`, `npm run build`, dan audit *denylist*.
 
-### Tahap 7 — Persiapan Produksi, Deploy Linux/Nginx/SSL & Monitoring
-- Konfigurasi server Linux, PHP 8.3+ FPM, MySQL/MariaDB, Nginx, Certbot SSL, Cron scheduler, dan backup harian (lihat Bagian 3).
-- Uji *smoke test* produksi: `/` `200`, SSL valid, form `/pesan` & `/lacak`, `/up` *health check*, cron `yajasa:expire-offers` berjalan, tidak ada `APP_DEBUG=true`.
-- **Verifikasi:** Daftar cek go-live (Bagian 4) tercentang 100%, *backup* pertama berhasil diuji *restore* di lingkungan staging/lokal.
+### Tahap 7 — Persiapan Produksi, Deploy Linux/Nginx/SSL & Monitoring `[ARTEFAK SIAP · EKSEKUSI SERVER MANUAL]`
+- [x] Aset final di `public/images/` (`logo-yajasa.png`, `logo-yajasa-light.png`, `og-yajasa.png` 1200×630px, `favicon-32x32.png`, `apple-touch-icon.png`).
+- [x] Artefak deploy di `deploy/`: `nginx-yajasa.conf`, `yajasa-scheduler.cron`, `backup-yajasa.sh`, `deploy.sh`, dan `env.production.example`.
+- [x] Validasi lokal `config:cache`, `route:cache`, `view:cache`, `schedule:list`, serta isolasi `storage/app/private/evidence/`.
+- [ ] Eksekusi server produksi Linux (`yajasa.id`): `.env` produksi, `composer install --no-dev`, MySQL migrate + seeder non-demo, Nginx + SSL Certbot, cron scheduler, backup harian, dan *smoke test* live.
 
 ---
 

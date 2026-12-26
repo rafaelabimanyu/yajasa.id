@@ -146,7 +146,7 @@ Saat ini repository masih memakai `Instrument Sans` di `vite.config.js` dan `res
 
 ## 4. Spesifikasi Komponen Global
 
-### A. Navbar Sticky (`<x-layout.navbar>`)
+### A. Navbar Sticky (`<x-navbar />`)
 - **Posisi:** `sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-border` (blur sangat tipis untuk keterbacaan saat *scroll*, **bukan** efek kaca dekoratif).
 - **Tinggi:** `68px`–`72px` (`h-[70px]`).
 - **Struktur Desktop (kiri → kanan):**
@@ -155,7 +155,7 @@ Saat ini repository masih memakai `Instrument Sans` di `vite.config.js` dan `res
   3. **Aksi Kanan:** Tautan teks `Gabung Mitra` (`/gabung-mitra`) + tombol CTA utama `Pesan Jasa` (`/pesan`, latar `#F57C00`, teks `#0A2E63`, font `font-semibold`).
 - **Mobile (`< lg`):** Logo kiri + tombol ringkas `Pesan` + tombol menu *drawer* (dengan `aria-expanded`, `aria-controls`, tutup via tombol `Esc` atau klik backdrop). Tidak menyembunyikan akses *Lacak Tiket* dan *Masuk Mitra*.
 
-### B. Footer 4-Kolom (`<x-layout.footer>`)
+### B. Footer 4-Kolom (`<x-footer />`)
 - **Latar:** `#0A2E63` (*Primary Navy*), teks utama `#FFFFFF`, teks sekunder `#CBD5E1` (kontras tinggi di navy), garis pemisah `#1E447A`.
 - **Struktur Grid:** `grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-12`:
   1. **Kolom 1 — Identitas YaJasa:** Logo versi terang, deskripsi 2 baris tentang platform penghubung jasa lokal mandiri `yajasa.id`, alamat resmi: *Jalan Waru No. 69, Cilangkap, Cipayung, Jakarta Timur*.
@@ -164,7 +164,7 @@ Saat ini repository masih memakai `Instrument Sans` di `vite.config.js` dan `res
   4. **Kolom 4 — Kontak Resmi & Akses Panel:** WhatsApp `0812-9205-9125`, email operasional `halo@yajasa.id`, jam operasional layanan *(tandai bila perlu penyesuaian)*, tautan ringkas `Masuk Mitra` (`/mitra/login`).
 - **Bottom Bar:** `© {{ date('Y') }} YaJasa (yajasa.id). Seluruh hak cipta dilindungi.` Tanpa tautan, logo, atau klaim afiliasi entitas/merek lain.
 
-### C. Tombol WhatsApp Melayang (`<x-layout.whatsapp-fab>`)
+### C. Tombol WhatsApp Melayang (`<x-wa-floating />`)
 - **Posisi:** `fixed bottom-5 right-5 z-30` (pada mobile naik menjadi `bottom-4 right-4` dan tidak menutupi tombol submit sticky jika ada).
 - **Nomor Tujuan:** `https://wa.me/6281292059125?text=...` (URL-encoded, teks kontekstual per halaman dari [`docs/05-content-and-seo-spec.md`](05-content-and-seo-spec.md)).
 - **Desain:** Berbentuk tombol ringkas (`rounded-full` atau kapsul kecil dengan label `WhatsApp` di desktop `sm:inline`, ikon saja + `aria-label` di mobile). Gunakan warna WhatsApp terkendali `#15803D` / `#16A34A` dengan teks putih yang kontras (pastikan rasio >= 4.5:1 → `#15803D` memiliki rasio `5.14:1` terhadap `#FFFFFF`), `--shadow-floating`, **tanpa** animasi *pulse/bounce* terus-menerus yang mengganggu.
